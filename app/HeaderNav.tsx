@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import DottyAppButton from "./DottyAppButton";
 import ExternalArrow from "./ExternalArrow";
 import type { NavItem } from "./MobileNav";
 
@@ -76,7 +75,6 @@ export default function HeaderNav({
               {external && <ExternalArrow />}
             </Link>
           ))}
-          <DottyAppButton />
         </div>
 
         <button
@@ -113,7 +111,6 @@ export default function HeaderNav({
             {external && <ExternalArrow />}
           </Link>
         ))}
-        <DottyAppButton />
       </div>
     </nav>
   );
