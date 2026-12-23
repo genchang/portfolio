@@ -3,7 +3,13 @@
 import { useState } from "react";
 import Link from "next/link";
 import ExternalArrow from "./ExternalArrow";
-import type { NavItem } from "./MobileNav";
+
+type NavItem = {
+  label: string;
+  href: string;
+  active?: boolean;
+  external?: boolean;
+};
 
 export default function HeaderNav({
   navLinks,
