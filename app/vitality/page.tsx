@@ -1026,74 +1026,6 @@ export default function VitalityCaseStudy() {
 
 /* ----- section primitives ----- */
 
-function Section({
-  eyebrow,
-  title,
-  paragraphs,
-}: {
-  eyebrow?: string;
-  title?: string;
-  paragraphs: string[];
-}) {
-  return (
-    <section>
-      {eyebrow && (
-        <div
-          className="text-[13px] uppercase leading-[20px] mb-4"
-          style={{
-            fontFamily: "var(--font-geist-mono)",
-            fontWeight: 500,
-            color: "#E71757",
-            letterSpacing: "0.5px",
-          }}
-        >
-          {eyebrow}
-        </div>
-      )}
-      {title && (
-        <h2
-          className="text-[36px] leading-[44px] tracking-[-0.2px] text-[#32404f] mb-6"
-          style={{ fontFamily: "var(--font-tiempos)", fontWeight: 300 }}
-        >
-          {title}
-        </h2>
-      )}
-      <div
-        className="flex flex-col gap-5"
-        style={{
-          fontFamily: "var(--font-geist-sans)",
-          fontWeight: 400,
-          color: "#32404f",
-          fontSize: "17px",
-          lineHeight: "28px",
-        }}
-      >
-        {paragraphs.map((p, i) => (
-          <p key={i}>{p}</p>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-function Aside({ children }: { children: React.ReactNode }) {
-  return (
-    <aside
-      className="px-6 py-6"
-      style={{
-        background: "rgba(50,64,79,0.04)",
-        borderLeft: "2px solid rgba(50,64,79,0.2)",
-        fontFamily: "var(--font-geist-sans)",
-        fontSize: "16px",
-        lineHeight: "26px",
-        color: "rgba(50,64,79,0.85)",
-      }}
-    >
-      {children}
-    </aside>
-  );
-}
-
 function Pullquote({ children }: { children: React.ReactNode }) {
   return (
     <blockquote
@@ -1111,47 +1043,6 @@ function Pullquote({ children }: { children: React.ReactNode }) {
     >
       {children}
     </blockquote>
-  );
-}
-
-function Placeholder({
-  caption,
-  ratio,
-}: {
-  caption: string;
-  ratio: string;
-}) {
-  return (
-    <figure className="flex flex-col gap-3">
-      <div
-        className="w-full bg-[#f4f7f9] flex items-center justify-center"
-        style={{
-          aspectRatio: ratio,
-          border: "1px solid rgba(50,64,79,0.1)",
-        }}
-      >
-        <span
-          className="text-[13px] uppercase"
-          style={{
-            fontFamily: "var(--font-geist-mono)",
-            color: "rgba(50,64,79,0.4)",
-            letterSpacing: "0.5px",
-          }}
-        >
-          Visual placeholder
-        </span>
-      </div>
-      <figcaption
-        className="text-[14px] leading-[22px]"
-        style={{
-          fontFamily: "var(--font-geist-sans)",
-          color: "rgba(50,64,79,0.58)",
-          fontStyle: "italic",
-        }}
-      >
-        {caption}
-      </figcaption>
-    </figure>
   );
 }
 
@@ -1191,29 +1082,6 @@ function ScribbleStat({ value, label }: { value: string; label: string }) {
         style={{
           fontFamily: "var(--font-geist-mono)",
           color: "rgba(50,64,79,0.55)",
-          letterSpacing: "0.3px",
-        }}
-      >
-        {label}
-      </div>
-    </div>
-  );
-}
-
-function Stat({ value, label }: { value: string; label: string }) {
-  return (
-    <div className="flex flex-col gap-2">
-      <div
-        className="text-[40px] leading-[44px] text-[#32404f]"
-        style={{ fontFamily: "var(--font-tiempos)", fontWeight: 300 }}
-      >
-        {value}
-      </div>
-      <div
-        className="text-[13px] uppercase leading-[20px]"
-        style={{
-          fontFamily: "var(--font-geist-mono)",
-          color: "rgba(50,64,79,0.58)",
           letterSpacing: "0.3px",
         }}
       >
