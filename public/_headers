@@ -1,0 +1,7 @@
+# Cloudflare Pages: the share images are exported without a file extension
+/opengraph-image
+  Content-Type: image/png
+/vitality/opengraph-image
+  Content-Type: image/png
+/vision-bank/opengraph-image
+  Content-Type: image/png
