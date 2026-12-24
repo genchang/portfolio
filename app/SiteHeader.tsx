@@ -9,7 +9,7 @@ export default function SiteHeader({ current }: { current: string }) {
     ...(visibleKits.length > 0 ? [{ label: "UI kits", href: "/ui-kits" }] : []),
     { label: "Side quests", href: "/side-quests" },
     { label: "About", href: "/about" },
-    { label: "Email", href: "mailto:genchang1@gmail.com", external: true },
+    { label: "Email", href: "mailto:hello@genchang.co.za", external: true },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/genchang/", external: true },
   ].map((item) => ({ ...item, active: item.href === current }));
 

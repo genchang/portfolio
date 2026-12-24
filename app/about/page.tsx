@@ -72,7 +72,7 @@ export default function AboutPage() {
                 <br />
                 Say hello via{" "}
                 <a
-                  href="mailto:genchang1@gmail.com"
+                  href="mailto:hello@genchang.co.za"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:text-[#e65f2e] transition-colors"
