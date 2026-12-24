@@ -1,4 +1,5 @@
 import "server-only";
+import dsFintechCover from "./images/ds-fintech.webp";
 
 // Every kit on the site comes from this list. To add one, add an entry.
 // To launch one, set `launched: true`.
@@ -14,17 +15,24 @@ export type Kit = {
   /** One line, shown under the name. */
   description: string;
   url: string;
-  /** A 16:9 image in /public, or null to show the placeholder. */
+  /**
+   * A 16:9 image imported from ./images, or null to show the placeholder.
+   * Importing keeps hidden kits' images out of /public, where anyone could
+   * guess the address.
+   */
   image: { src: string; alt: string } | null;
   launched: boolean;
 };
 
 const kits: Kit[] = [
   {
-    name: "Fintech",
+    name: "ds-fintech",
     description: "An AI-ready starter design system for fintech phone apps.",
     url: `${KITS_BASE_URL}/ds-fintech/`,
-    image: null,
+    image: {
+      src: dsFintechCover.src,
+      alt: "ds-fintech: an AI-ready design system with 72 components, 24 screens and 3 colour modes, shown on two phones running the sample TrueBank app",
+    },
     launched: false,
   },
 ];
