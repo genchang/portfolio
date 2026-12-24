@@ -37,7 +37,7 @@ export default function Home() {
     { label: "Work", href: "/", active: true, external: false },
     { label: "Side quests", href: "/side-quests", active: false, external: false },
     { label: "About", href: "/about", active: false, external: false },
-    { label: "Email", href: "mailto:genchang1@gmail.com", active: false, external: true },
+    { label: "Email", href: "mailto:hello@genchang.co.za", active: false, external: true },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/genchang/", active: false, external: true },
   ];
 

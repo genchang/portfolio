@@ -12,7 +12,7 @@ export default function AboutPage() {
     { label: "Work", href: "/", active: false, external: false },
     { label: "Side quests", href: "/side-quests", active: false, external: false },
     { label: "About", href: "/about", active: true, external: false },
-    { label: "Email", href: "mailto:genchang1@gmail.com", active: false, external: true },
+    { label: "Email", href: "mailto:hello@genchang.co.za", active: false, external: true },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/genchang/", active: false, external: true },
   ];
 
@@ -155,7 +155,7 @@ export default function AboutPage() {
                 <br />
                 Say hello via{" "}
                 <a
-                  href="mailto:genchang1@gmail.com"
+                  href="mailto:hello@genchang.co.za"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:text-[#e65f2e] transition-colors"
