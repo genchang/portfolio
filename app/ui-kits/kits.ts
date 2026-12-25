@@ -8,8 +8,7 @@ import dsFintechCover from "./images/ds-fintech.webp";
 // they are left out everywhere: the nav, the UI kits page and the About page.
 
 // Where the kit sites live. If they ever move, change this one line.
-// Using the pages.dev address until kits.genchang.co.za is connected.
-const KITS_BASE_URL = "https://genchang-kits.pages.dev";
+const KITS_BASE_URL = "https://kits.genchang.co.za";
 
 export type Kit = {
   name: string;
