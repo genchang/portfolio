@@ -56,7 +56,8 @@ export default function RootLayout({
     >
       <body className="bg-[#fafcfd] text-[#32404f]">
         {children}
-        <Analytics />
+        {/* Vercel Analytics only works on Vercel */}
+        {!process.env.STATIC_EXPORT && <Analytics />}
       </body>
     </html>
   );

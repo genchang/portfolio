@@ -1,7 +1,5 @@
-"use client";
-
-import { useState } from "react";
-import Link from "next/link";
+import ExternalArrow from "../ExternalArrow";
+import SiteHeader from "../SiteHeader";
 import SaFlagIcon from "../SaFlagIcon";
 
 type Project = {
@@ -38,104 +36,9 @@ const projects: Project[] = [
 ];
 
 export default function SideQuestsPage() {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-
-  const navLinks = [
-    { label: "Work", href: "/", active: false, external: false },
-    { label: "Side quests", href: "/side-quests", active: true, external: false },
-    { label: "About", href: "/about", active: false, external: false },
-    { label: "Email", href: "mailto:hello@genchang.co.za", active: false, external: true },
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/genchang/", active: false, external: true },
-  ];
-
   return (
     <div className="min-h-screen flex flex-col">
-      {/* Navbar - matches home */}
-      <nav
-        className="px-4 md:px-6 py-3 md:py-0 md:h-16 shrink-0"
-        style={{ borderBottom: "1px solid rgba(50,64,79,0.1)" }}
-      >
-        <div className="flex items-center justify-between gap-4 md:h-full">
-          <div className="flex items-center gap-3 md:gap-4">
-            <Link
-              href="/"
-              className="text-[15px] uppercase leading-[22.5px]"
-              style={{
-                fontFamily: "var(--font-geist-mono)",
-                fontWeight: 500,
-                color: "#32404f",
-              }}
-            >
-              Gen Chang
-            </Link>
-            <span
-              className="hidden lg:inline text-[15px] uppercase leading-[22.5px]"
-              style={{
-                fontFamily: "var(--font-geist-mono)",
-                fontWeight: 400,
-                color: "rgba(50,64,79,0.58)",
-              }}
-            >
-              Product Designer + professional dabbler
-            </span>
-          </div>
-
-          {/* Desktop nav links */}
-          <div className="hidden md:flex items-center gap-x-6 lg:gap-x-8">
-            {navLinks.map(({ label, href, active, external }) => (
-              <Link
-                key={label}
-                href={href}
-                target={external ? "_blank" : undefined}
-                rel={external ? "noopener noreferrer" : undefined}
-                className={`text-[15px] uppercase leading-[22.5px] cursor-pointer inline-flex items-center gap-1.5 transition-colors ${active ? "text-[#e65f2e]" : "text-[rgba(50,64,79,0.58)] hover:text-[#e65f2e]"}`}
-                style={{
-                  fontFamily: "var(--font-geist-mono)",
-                  fontWeight: 400,
-                }}
-              >
-                {label}
-                {external && <ExternalArrow />}
-              </Link>
-            ))}
-          </div>
-
-          <button
-            type="button"
-            onClick={() => setIsMenuOpen((prev) => !prev)}
-            aria-expanded={isMenuOpen}
-            aria-label="Toggle navigation menu"
-            className="md:hidden text-[#32404f]"
-          >
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M3 7H21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-              <path d="M3 12H21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-              <path d="M3 17H21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-            </svg>
-          </button>
-        </div>
-
-        {/* Mobile dropdown */}
-        <div className={`${isMenuOpen ? "flex" : "hidden"} md:hidden flex-col items-start gap-2 mt-3`}>
-          {navLinks.map(({ label, href, active, external }) => (
-            <Link
-              key={label}
-              href={href}
-              target={external ? "_blank" : undefined}
-              rel={external ? "noopener noreferrer" : undefined}
-              onClick={() => setIsMenuOpen(false)}
-              className={`text-[15px] uppercase leading-[22.5px] cursor-pointer inline-flex items-center gap-1.5 transition-colors ${active ? "text-[#e65f2e]" : "text-[rgba(50,64,79,0.58)] hover:text-[#e65f2e]"}`}
-              style={{
-                fontFamily: "var(--font-geist-mono)",
-                fontWeight: 400,
-              }}
-            >
-              {label}
-              {external && <ExternalArrow />}
-            </Link>
-          ))}
-        </div>
-      </nav>
+      <SiteHeader current="/side-quests" />
 
       {/* Main content */}
       <main className="flex-1 px-4 md:px-6">
@@ -267,27 +170,6 @@ function ProjectCard({ project }: { project: Project }) {
         </p>
       </div>
     </div>
-  );
-}
-
-function ExternalArrow() {
-  return (
-    <svg
-      width="11"
-      height="11"
-      viewBox="0 0 11 11"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-    >
-      <path
-        d="M3 8L8 3M8 3H3.5M8 3V7.5"
-        stroke="currentColor"
-        strokeWidth="1.2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
   );
 }
 
