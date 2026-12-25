@@ -3,7 +3,8 @@ import type { Kit } from "./kits";
 
 export default function KitCard({ kit }: { kit: Kit }) {
   return (
-    <li className="flex flex-col gap-2">
+    // The title link stretches over the whole card, so the image is clickable too.
+    <li className="relative flex flex-col gap-2 group">
       <div
         className="w-full overflow-hidden"
         style={{ border: "1px solid rgba(50,64,79,0.1)" }}
@@ -33,7 +34,7 @@ export default function KitCard({ kit }: { kit: Kit }) {
             href={kit.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 hover:text-[#e65f2e] transition-colors"
+            className="inline-flex items-center gap-1.5 group-hover:text-[#e65f2e] transition-colors after:absolute after:inset-0"
           >
             {kit.name}
             <span className="sr-only"> (opens in a new tab)</span>
