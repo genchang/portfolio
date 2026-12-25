@@ -8,7 +8,8 @@ import dsFintechCover from "./images/ds-fintech.webp";
 // they are left out everywhere: the nav, the UI kits page and the About page.
 
 // Where the kit sites live. If they ever move, change this one line.
-const KITS_BASE_URL = "https://kits.genchang.co.za";
+// Using the pages.dev address until kits.genchang.co.za is connected.
+const KITS_BASE_URL = "https://genchang-kits.pages.dev";
 
 export type Kit = {
   name: string;
@@ -33,7 +34,7 @@ const kits: Kit[] = [
       src: dsFintechCover.src,
       alt: "ds-fintech: an AI-ready design system with 72 components, 24 screens and 3 colour modes, shown on two phones running the sample TrueBank app",
     },
-    launched: false,
+    launched: true,
   },
 ];
 
