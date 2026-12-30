@@ -1,0 +1,71 @@
+/* The look shared by the case study pages. The type sizes here are set over the
+   sizes written on the elements, hence !important. */
+.case {
+  overflow-x: clip;
+}
+.case .cs-serif {
+  font-family: var(--font-serif);
+  letter-spacing: -0.015em;
+}
+.case h1.cs-serif {
+  margin-bottom: 20px;
+  font-size: 66px;
+  font-weight: 720 !important;
+  line-height: 68px;
+  letter-spacing: -0.028em;
+}
+.case h2.cs-serif {
+  font-size: 38px;
+  font-weight: 640 !important;
+  line-height: 42px;
+  letter-spacing: -0.022em;
+}
+.case h3.cs-serif {
+  font-size: 22px;
+  font-weight: 640 !important;
+  line-height: 28px;
+}
+.case p.cs-serif,
+.case .cs-serif em {
+  font-weight: 450 !important;
+}
+.case blockquote.cs-serif,
+.case blockquote .cs-serif {
+  font-weight: 500 !important;
+}
+.case .cs-panel {
+  border-radius: 10px;
+}
+.case nav a {
+  line-height: 22px;
+}
+
+@media (max-width: 767px) {
+  .case h1.cs-serif {
+    margin-bottom: 14px;
+    font-size: 36px;
+    line-height: 40px;
+  }
+  .case h2.cs-serif {
+    margin-bottom: 16px;
+    font-size: 24px;
+    line-height: 28px;
+  }
+  .case h3.cs-serif {
+    font-size: 18px !important;
+    line-height: 23px !important;
+  }
+  .case p.cs-serif,
+  .case blockquote {
+    font-size: 17px !important;
+    line-height: 25px !important;
+  }
+  .case .cs-body {
+    font-size: 15px !important;
+    line-height: 23px !important;
+  }
+  .case .cs-mono {
+    font-size: 11px !important;
+    line-height: 16px !important;
+  }
+}

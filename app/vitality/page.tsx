@@ -1,6 +1,7 @@
 import Link from "next/link";
 import CaseStudyIndex from "../CaseStudyIndex";
 import SaFlagIcon from "../SaFlagIcon";
+import "../case-study.css";
 import VitalityInfoAnnotation from "./VitalityInfoAnnotation";
 import VitalityWowAnnotation from "./VitalityWowAnnotation";
 
@@ -16,7 +17,7 @@ const INDEX_ITEMS = [
 
 export default function VitalityCaseStudy() {
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="case min-h-screen flex flex-col">
       <div className="flex-1 md:grid md:grid-cols-[220px_1fr] md:gap-8">
         {/* Sticky left index - hidden on mobile */}
         <aside className="hidden md:block px-6 pt-10">
@@ -29,11 +30,11 @@ export default function VitalityCaseStudy() {
         <div className="md:hidden px-4 pt-6">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-[13px] uppercase tracking-[0.5px]"
+            className="cs-mono inline-flex items-center gap-2 text-[13px] uppercase tracking-[0.5px]"
             style={{
               fontFamily: "var(--font-geist-mono)",
               fontWeight: 500,
-              color: "#32404f",
+              color: "#1f2a35",
             }}
           >
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -54,12 +55,12 @@ export default function VitalityCaseStudy() {
               (tag) => (
                 <span
                   key={tag}
-                  className="text-[13px] uppercase leading-[20px] px-3 py-1"
+                  className="cs-mono text-[13px] uppercase leading-[20px] px-3 py-1"
                   style={{
                     fontFamily: "var(--font-geist-mono)",
                     fontWeight: 400,
-                    color: "rgba(50,64,79,0.58)",
-                    border: "1px solid rgba(50,64,79,0.1)",
+                    color: "rgba(31,42,53,0.72)",
+                    border: "1px solid rgba(31,42,53,0.16)",
                     borderRadius: "999px",
                   }}
                 >
@@ -70,15 +71,15 @@ export default function VitalityCaseStudy() {
           </div>
 
           <h1
-            className="text-[44px] leading-[52px] md:text-[64px] md:leading-[72px] tracking-[-0.5px] text-[#32404f] mb-6 md:mb-8"
-            style={{ fontFamily: "var(--font-tiempos)", fontWeight: 300 }}
+            className="cs-serif text-[44px] leading-[52px] md:text-[64px] md:leading-[72px] tracking-[-0.5px] text-[#1f2a35] mb-6 md:mb-8"
+            style={{ fontFamily: "var(--font-serif)", fontWeight: 300 }}
           >
             Vitality
           </h1>
 
           <p
-            className="text-[18px] leading-[28px] md:text-[22px] md:leading-[32px] text-[#32404f] max-w-[720px]"
-            style={{ fontFamily: "var(--font-tiempos)", fontWeight: 300 }}
+            className="cs-serif text-[18px] leading-[28px] md:text-[22px] md:leading-[32px] text-[#1f2a35] max-w-[720px]"
+            style={{ fontFamily: "var(--font-serif)", fontWeight: 300 }}
           >
             Redesigning a global rewards experience used across multiple
             markets -{" "}
@@ -93,10 +94,10 @@ export default function VitalityCaseStudy() {
         <section className="px-4 md:px-6 pb-16 md:pb-24">
           <div className="max-w-[900px] w-full">
             <div
-              className="w-full bg-[#f4f7f9] overflow-hidden"
+              className="cs-panel w-full bg-[#f4f7f9] overflow-hidden"
               style={{
                 aspectRatio: "16 / 9",
-                border: "1px solid rgba(50,64,79,0.1)",
+                border: "1px solid rgba(31,42,53,0.16)",
               }}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -118,7 +119,7 @@ export default function VitalityCaseStudy() {
         <div className="max-w-[900px] w-full px-4 md:px-6 flex flex-col gap-16 md:gap-24 pb-16 md:pb-24">
           <section id="context" className="scroll-mt-10">
             <div
-              className="text-[13px] uppercase leading-[20px] mb-4"
+              className="cs-mono text-[13px] uppercase leading-[20px] mb-4"
               style={{
                 fontFamily: "var(--font-geist-mono)",
                 fontWeight: 500,
@@ -129,17 +130,17 @@ export default function VitalityCaseStudy() {
               01 - Context
             </div>
             <h2
-              className="text-[28px] leading-[36px] md:text-[36px] md:leading-[44px] tracking-[-0.2px] text-[#32404f] mb-6"
-              style={{ fontFamily: "var(--font-tiempos)", fontWeight: 300 }}
+              className="cs-serif text-[28px] leading-[36px] md:text-[36px] md:leading-[44px] tracking-[-0.2px] text-[#1f2a35] mb-6"
+              style={{ fontFamily: "var(--font-serif)", fontWeight: 300 }}
             >
               What I walked into
             </h2>
             <div
-              className="flex flex-col gap-5"
+              className="cs-body flex flex-col gap-5"
               style={{
                 fontFamily: "var(--font-geist-sans)",
                 fontWeight: 400,
-                color: "#32404f",
+                color: "#1f2a35",
                 fontSize: "17px",
                 lineHeight: "28px",
               }}
@@ -171,11 +172,11 @@ export default function VitalityCaseStudy() {
             </Pullquote>
 
             <div
-              className="flex flex-col gap-5 mt-6"
+              className="cs-body flex flex-col gap-5 mt-6"
               style={{
                 fontFamily: "var(--font-geist-sans)",
                 fontWeight: 400,
-                color: "#32404f",
+                color: "#1f2a35",
                 fontSize: "17px",
                 lineHeight: "28px",
               }}
@@ -195,7 +196,7 @@ export default function VitalityCaseStudy() {
 
           <section id="building-the-spine" className="scroll-mt-10">
             <div
-              className="text-[13px] uppercase leading-[20px] mb-4"
+              className="cs-mono text-[13px] uppercase leading-[20px] mb-4"
               style={{
                 fontFamily: "var(--font-geist-mono)",
                 fontWeight: 500,
@@ -206,17 +207,17 @@ export default function VitalityCaseStudy() {
               02 - Building the spine
             </div>
             <h2
-              className="text-[28px] leading-[36px] md:text-[36px] md:leading-[44px] tracking-[-0.2px] text-[#32404f] mb-6"
-              style={{ fontFamily: "var(--font-tiempos)", fontWeight: 300 }}
+              className="cs-serif text-[28px] leading-[36px] md:text-[36px] md:leading-[44px] tracking-[-0.2px] text-[#1f2a35] mb-6"
+              style={{ fontFamily: "var(--font-serif)", fontWeight: 300 }}
             >
               Building structure that could scale
             </h2>
             <div
-              className="flex flex-col gap-5"
+              className="cs-body flex flex-col gap-5"
               style={{
                 fontFamily: "var(--font-geist-sans)",
                 fontWeight: 400,
-                color: "#32404f",
+                color: "#1f2a35",
                 fontSize: "17px",
                 lineHeight: "28px",
               }}
@@ -295,8 +296,8 @@ export default function VitalityCaseStudy() {
 
             <figure className="flex flex-col gap-3 mt-10">
               <div
-                className="w-full overflow-hidden bg-[#f4f7f9]"
-                style={{ border: "1px solid rgba(50,64,79,0.1)" }}
+                className="cs-panel w-full overflow-hidden bg-[#f4f7f9]"
+                style={{ border: "1px solid rgba(31,42,53,0.16)" }}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -313,7 +314,7 @@ export default function VitalityCaseStudy() {
                 className="text-[14px] leading-[22px]"
                 style={{
                   fontFamily: "var(--font-geist-sans)",
-                  color: "rgba(50,64,79,0.58)",
+                  color: "rgba(31,42,53,0.72)",
                   fontStyle: "italic",
                 }}
               >
@@ -324,8 +325,8 @@ export default function VitalityCaseStudy() {
 
             <figure className="flex flex-col gap-3 mt-10">
               <div
-                className="w-full overflow-hidden bg-[#f4f7f9]"
-                style={{ border: "1px solid rgba(50,64,79,0.1)" }}
+                className="cs-panel w-full overflow-hidden bg-[#f4f7f9]"
+                style={{ border: "1px solid rgba(31,42,53,0.16)" }}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -342,7 +343,7 @@ export default function VitalityCaseStudy() {
                 className="text-[14px] leading-[22px]"
                 style={{
                   fontFamily: "var(--font-geist-sans)",
-                  color: "rgba(50,64,79,0.58)",
+                  color: "rgba(31,42,53,0.72)",
                   fontStyle: "italic",
                 }}
               >
@@ -354,8 +355,8 @@ export default function VitalityCaseStudy() {
             {/* Doodle stats */}
             <div className="mt-14">
               <h3
-                className="text-[20px] leading-[28px] text-[#32404f] mb-6"
-                style={{ fontFamily: "var(--font-tiempos)", fontWeight: 400 }}
+                className="cs-serif text-[20px] leading-[28px] text-[#1f2a35] mb-6"
+                style={{ fontFamily: "var(--font-serif)", fontWeight: 400 }}
               >
                 Design system stats
               </h3>
@@ -370,7 +371,7 @@ export default function VitalityCaseStudy() {
               >
                 <path
                   d="M 2,7 C 9,2 16,12 23,7 C 30,2 37,12 44,7 C 51,2 58,12 65,7 C 72,2 79,12 86,7 C 93,2 100,12 107,7 C 114,2 121,12 128,7 C 133,3 138,7 140,7"
-                  stroke="rgba(50,64,79,0.22)"
+                  stroke="rgba(31,42,53,0.22)"
                   strokeWidth="1.8"
                   strokeLinecap="round"
                   fill="none"
@@ -389,7 +390,7 @@ export default function VitalityCaseStudy() {
 
           <section id="teaching" className="scroll-mt-10">
             <div
-              className="text-[13px] uppercase leading-[20px] mb-4"
+              className="cs-mono text-[13px] uppercase leading-[20px] mb-4"
               style={{
                 fontFamily: "var(--font-geist-mono)",
                 fontWeight: 500,
@@ -400,17 +401,17 @@ export default function VitalityCaseStudy() {
               03 - Teaching, not explaining
             </div>
             <h2
-              className="text-[28px] leading-[36px] md:text-[36px] md:leading-[44px] tracking-[-0.2px] text-[#32404f] mb-6"
-              style={{ fontFamily: "var(--font-tiempos)", fontWeight: 300 }}
+              className="cs-serif text-[28px] leading-[36px] md:text-[36px] md:leading-[44px] tracking-[-0.2px] text-[#1f2a35] mb-6"
+              style={{ fontFamily: "var(--font-serif)", fontWeight: 300 }}
             >
               Making complicated information easier to understand
             </h2>
             <div
-              className="flex flex-col gap-5"
+              className="cs-body flex flex-col gap-5"
               style={{
                 fontFamily: "var(--font-geist-sans)",
                 fontWeight: 400,
-                color: "#32404f",
+                color: "#1f2a35",
                 fontSize: "17px",
                 lineHeight: "28px",
               }}
@@ -497,11 +498,11 @@ export default function VitalityCaseStudy() {
 
             <figure className="flex flex-col md:flex-row md:items-end gap-6 md:gap-8 mt-10">
               <div
-                className="bg-[#f4f7f9] overflow-hidden shrink-0"
+                className="cs-panel bg-[#f4f7f9] overflow-hidden shrink-0"
                 style={{
                   width: "260px",
                   aspectRatio: "9 / 16",
-                  border: "1px solid rgba(50,64,79,0.1)",
+                  border: "1px solid rgba(31,42,53,0.16)",
                   borderRadius: "12px",
                 }}
               >
@@ -525,7 +526,7 @@ export default function VitalityCaseStudy() {
                 className="text-[15px] leading-[24px] flex-1"
                 style={{
                   fontFamily: "var(--font-geist-sans)",
-                  color: "rgba(50,64,79,0.78)",
+                  color: "rgba(31,42,53,0.78)",
                 }}
               >
                 The interactive rewards carousel enables users to
@@ -540,7 +541,7 @@ export default function VitalityCaseStudy() {
 
           <section id="adaptation" className="scroll-mt-10">
             <div
-              className="text-[13px] uppercase leading-[20px] mb-4"
+              className="cs-mono text-[13px] uppercase leading-[20px] mb-4"
               style={{
                 fontFamily: "var(--font-geist-mono)",
                 fontWeight: 500,
@@ -551,17 +552,17 @@ export default function VitalityCaseStudy() {
               04 - Designing for adaptation
             </div>
             <h2
-              className="text-[28px] leading-[36px] md:text-[36px] md:leading-[44px] tracking-[-0.2px] text-[#32404f] mb-6"
-              style={{ fontFamily: "var(--font-tiempos)", fontWeight: 300 }}
+              className="cs-serif text-[28px] leading-[36px] md:text-[36px] md:leading-[44px] tracking-[-0.2px] text-[#1f2a35] mb-6"
+              style={{ fontFamily: "var(--font-serif)", fontWeight: 300 }}
             >
               Making AI-driven goals feel understandable
             </h2>
             <div
-              className="flex flex-col gap-5"
+              className="cs-body flex flex-col gap-5"
               style={{
                 fontFamily: "var(--font-geist-sans)",
                 fontWeight: 400,
-                color: "#32404f",
+                color: "#1f2a35",
                 fontSize: "17px",
                 lineHeight: "28px",
               }}
@@ -611,11 +612,11 @@ export default function VitalityCaseStudy() {
             </Pullquote>
 
             <div
-              className="flex flex-col gap-5 mt-6"
+              className="cs-body flex flex-col gap-5 mt-6"
               style={{
                 fontFamily: "var(--font-geist-sans)",
                 fontWeight: 400,
-                color: "#32404f",
+                color: "#1f2a35",
                 fontSize: "17px",
                 lineHeight: "28px",
               }}
@@ -630,11 +631,11 @@ export default function VitalityCaseStudy() {
             </Pullquote>
 
             <div
-              className="flex flex-col gap-5 mt-6"
+              className="cs-body flex flex-col gap-5 mt-6"
               style={{
                 fontFamily: "var(--font-geist-sans)",
                 fontWeight: 400,
-                color: "#32404f",
+                color: "#1f2a35",
                 fontSize: "17px",
                 lineHeight: "28px",
               }}
@@ -683,11 +684,11 @@ export default function VitalityCaseStudy() {
 
             <figure className="flex flex-col md:flex-row md:items-end gap-6 md:gap-8 mt-10">
               <div
-                className="bg-[#f4f7f9] overflow-hidden shrink-0"
+                className="cs-panel bg-[#f4f7f9] overflow-hidden shrink-0"
                 style={{
                   width: "260px",
                   aspectRatio: "9 / 16",
-                  border: "1px solid rgba(50,64,79,0.1)",
+                  border: "1px solid rgba(31,42,53,0.16)",
                   borderRadius: "12px",
                 }}
               >
@@ -711,7 +712,7 @@ export default function VitalityCaseStudy() {
                 className="text-[15px] leading-[24px] flex-1"
                 style={{
                   fontFamily: "var(--font-geist-sans)",
-                  color: "rgba(50,64,79,0.78)",
+                  color: "rgba(31,42,53,0.78)",
                 }}
               >
                 Following activation of a new steps program, I animated the
@@ -723,11 +724,11 @@ export default function VitalityCaseStudy() {
 
             <figure className="flex flex-col md:flex-row md:items-end gap-6 md:gap-8 mt-10">
               <div
-                className="bg-[#f4f7f9] overflow-hidden shrink-0"
+                className="cs-panel bg-[#f4f7f9] overflow-hidden shrink-0"
                 style={{
                   width: "260px",
                   aspectRatio: "9 / 16",
-                  border: "1px solid rgba(50,64,79,0.1)",
+                  border: "1px solid rgba(31,42,53,0.16)",
                   borderRadius: "12px",
                 }}
               >
@@ -751,7 +752,7 @@ export default function VitalityCaseStudy() {
                 className="text-[15px] leading-[24px] flex-1"
                 style={{
                   fontFamily: "var(--font-geist-sans)",
-                  color: "rgba(50,64,79,0.78)",
+                  color: "rgba(31,42,53,0.78)",
                 }}
               >
                 An animated border was implemented to accentuate the card on
@@ -765,7 +766,7 @@ export default function VitalityCaseStudy() {
           {/* 05 - Impact */}
           <section id="impact" className="scroll-mt-10">
             <div
-              className="text-[13px] uppercase leading-[20px] mb-4"
+              className="cs-mono text-[13px] uppercase leading-[20px] mb-4"
               style={{
                 fontFamily: "var(--font-geist-mono)",
                 fontWeight: 500,
@@ -776,17 +777,17 @@ export default function VitalityCaseStudy() {
               05 - Impact
             </div>
             <h2
-              className="text-[28px] leading-[36px] md:text-[36px] md:leading-[44px] tracking-[-0.2px] text-[#32404f] mb-6"
-              style={{ fontFamily: "var(--font-tiempos)", fontWeight: 300 }}
+              className="cs-serif text-[28px] leading-[36px] md:text-[36px] md:leading-[44px] tracking-[-0.2px] text-[#1f2a35] mb-6"
+              style={{ fontFamily: "var(--font-serif)", fontWeight: 300 }}
             >
               Designing for scale across markets
             </h2>
             <div
-              className="flex flex-col gap-5"
+              className="cs-body flex flex-col gap-5"
               style={{
                 fontFamily: "var(--font-geist-sans)",
                 fontWeight: 400,
-                color: "#32404f",
+                color: "#1f2a35",
                 fontSize: "17px",
                 lineHeight: "28px",
               }}
@@ -800,18 +801,18 @@ export default function VitalityCaseStudy() {
 
             <div style={{ position: "relative" }}>
               <h3
-                className="text-[20px] leading-[28px] text-[#32404f] mt-10 mb-4"
-                style={{ fontFamily: "var(--font-tiempos)", fontWeight: 400 }}
+                className="cs-serif text-[20px] leading-[28px] text-[#1f2a35] mt-10 mb-4"
+                style={{ fontFamily: "var(--font-serif)", fontWeight: 400 }}
               >
                 Outcomes
               </h3>
               <ul
-                className="flex flex-col gap-2 pl-5"
+                className="cs-body flex flex-col gap-2 pl-5"
                 style={{
                   listStyleType: "disc",
                   fontFamily: "var(--font-geist-sans)",
                   fontWeight: 400,
-                  color: "#32404f",
+                  color: "#1f2a35",
                   fontSize: "17px",
                   lineHeight: "28px",
                 }}
@@ -826,8 +827,8 @@ export default function VitalityCaseStudy() {
             </div>
 
             <h3
-              className="text-[20px] leading-[28px] text-[#32404f] mt-10 mb-6"
-              style={{ fontFamily: "var(--font-tiempos)", fontWeight: 400 }}
+              className="cs-serif text-[20px] leading-[28px] text-[#1f2a35] mt-10 mb-6"
+              style={{ fontFamily: "var(--font-serif)", fontWeight: 400 }}
             >
               Measurable impact
             </h3>
@@ -842,7 +843,7 @@ export default function VitalityCaseStudy() {
             >
               <path
                 d="M 2,7 C 9,2 16,12 23,7 C 30,2 37,12 44,7 C 51,2 58,12 65,7 C 72,2 79,12 86,7 C 93,2 100,12 107,7 C 114,2 121,12 128,7 C 133,3 138,7 140,7"
-                stroke="rgba(50,64,79,0.22)"
+                stroke="rgba(31,42,53,0.22)"
                 strokeWidth="1.8"
                 strokeLinecap="round"
                 fill="none"
@@ -875,7 +876,7 @@ export default function VitalityCaseStudy() {
           {/* 06 - Reflection */}
           <section id="reflection" className="scroll-mt-10">
             <div
-              className="text-[13px] uppercase leading-[20px] mb-4"
+              className="cs-mono text-[13px] uppercase leading-[20px] mb-4"
               style={{
                 fontFamily: "var(--font-geist-mono)",
                 fontWeight: 500,
@@ -886,17 +887,17 @@ export default function VitalityCaseStudy() {
               06 - Reflection
             </div>
             <h2
-              className="text-[28px] leading-[36px] md:text-[36px] md:leading-[44px] tracking-[-0.2px] text-[#32404f] mb-6"
-              style={{ fontFamily: "var(--font-tiempos)", fontWeight: 300 }}
+              className="cs-serif text-[28px] leading-[36px] md:text-[36px] md:leading-[44px] tracking-[-0.2px] text-[#1f2a35] mb-6"
+              style={{ fontFamily: "var(--font-serif)", fontWeight: 300 }}
             >
               Designing for systems, not just screens
             </h2>
             <div
-              className="flex flex-col gap-5"
+              className="cs-body flex flex-col gap-5"
               style={{
                 fontFamily: "var(--font-geist-sans)",
                 fontWeight: 400,
-                color: "#32404f",
+                color: "#1f2a35",
                 fontSize: "17px",
                 lineHeight: "28px",
               }}
@@ -955,11 +956,11 @@ export default function VitalityCaseStudy() {
             </Pullquote>
 
             <div
-              className="flex flex-col gap-5 mt-6"
+              className="cs-body flex flex-col gap-5 mt-6"
               style={{
                 fontFamily: "var(--font-geist-sans)",
                 fontWeight: 400,
-                color: "#32404f",
+                color: "#1f2a35",
                 fontSize: "17px",
                 lineHeight: "28px",
               }}
@@ -976,11 +977,11 @@ export default function VitalityCaseStudy() {
         <section className="px-6 pb-24 max-w-[900px] w-full">
           <Link
             href="/"
-            className="flex items-center gap-2 text-[15px] uppercase leading-[22.5px]"
+            className="cs-mono flex items-center gap-2 text-[15px] uppercase leading-[22.5px]"
             style={{
               fontFamily: "var(--font-geist-mono)",
               fontWeight: 500,
-              color: "#32404f",
+              color: "#1f2a35",
             }}
           >
             <BackArrow />
@@ -993,26 +994,26 @@ export default function VitalityCaseStudy() {
       {/* Footer - matches home */}
       <footer
         className="flex items-center justify-between px-6 py-[20px]"
-        style={{ borderTop: "1px solid rgba(50,64,79,0.1)" }}
+        style={{ borderTop: "1px solid rgba(31,42,53,0.16)" }}
       >
         <div className="flex items-center gap-1">
           <span
-            className="text-[15px] uppercase leading-[22.5px]"
+            className="cs-mono text-[15px] uppercase leading-[22.5px]"
             style={{
               fontFamily: "var(--font-geist-mono)",
               fontWeight: 400,
-              color: "rgba(50,64,79,0.58)",
+              color: "rgba(31,42,53,0.72)",
             }}
           >
             Designed with
           </span>
           <HeartIcon />
           <span
-            className="text-[15px] uppercase leading-[22.5px]"
+            className="cs-mono text-[15px] uppercase leading-[22.5px]"
             style={{
               fontFamily: "var(--font-geist-mono)",
               fontWeight: 400,
-              color: "rgba(50,64,79,0.58)",
+              color: "rgba(31,42,53,0.72)",
             }}
           >
             by Gen • Cape Town
@@ -1029,14 +1030,14 @@ export default function VitalityCaseStudy() {
 function Pullquote({ children }: { children: React.ReactNode }) {
   return (
     <blockquote
-      className="py-4 mt-10"
+      className="cs-serif py-4 mt-10"
       style={{
-        fontFamily: "var(--font-tiempos)",
+        fontFamily: "var(--font-serif)",
         fontWeight: 300,
         fontStyle: "italic",
         fontSize: "26px",
         lineHeight: "36px",
-        color: "#32404f",
+        color: "#1f2a35",
         borderLeft: "2px solid #E71757",
         paddingLeft: "24px",
       }}
@@ -1078,10 +1079,10 @@ function ScribbleStat({ value, label }: { value: string; label: string }) {
         />
       </svg>
       <div
-        className="text-[13px] leading-[20px] uppercase"
+        className="cs-mono text-[13px] leading-[20px] uppercase"
         style={{
           fontFamily: "var(--font-geist-mono)",
-          color: "rgba(50,64,79,0.55)",
+          color: "rgba(31,42,53,0.55)",
           letterSpacing: "0.3px",
         }}
       >
@@ -1125,7 +1126,7 @@ function HeartIcon() {
     >
       <path
         d="M7.5 13C7.5 13 1.5 9.2 1.5 5a3 3 0 0 1 6-0.4A3 3 0 0 1 13.5 5c0 4.2-6 8-6 8Z"
-        stroke="rgba(50,64,79,0.58)"
+        stroke="rgba(31,42,53,0.72)"
         strokeWidth="1"
         strokeLinejoin="round"
       />

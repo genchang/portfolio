@@ -73,7 +73,7 @@ export default function CaseStudyIndex({
           fontSize: "13px",
           textTransform: "uppercase",
           letterSpacing: "0.5px",
-          color: "#32404f",
+          color: "#1f2a35",
         }}
       >
         <svg
@@ -104,7 +104,7 @@ export default function CaseStudyIndex({
             onClick={(e) => handleClick(e, item.id)}
             className="transition-colors hover:text-[#e65f2e]"
             style={{
-              color: isActive ? "#32404f" : "rgba(50,64,79,0.45)",
+              color: isActive ? "#1f2a35" : "rgba(31,42,53,0.62)",
               fontWeight: isActive ? 500 : 400,
             }}
           >

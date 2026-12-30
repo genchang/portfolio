@@ -1,29 +1,12 @@
 @import "tailwindcss";
 
-/* Test Tiempos Headline — add font files to /public/fonts/ */
-@font-face {
-  font-family: "Tiempos Headline";
-  src: url("/fonts/TestTiemposHeadline-Light.woff2") format("woff2");
-  font-weight: 300;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Tiempos Headline";
-  src: url("/fonts/TestTiemposHeadline-LightItalic.woff2") format("woff2");
-  font-weight: 300;
-  font-style: italic;
-  font-display: swap;
-}
-
 :root {
-  --background: #fafcfd;
-  --foreground: #32404f;
-  --muted: rgba(50, 64, 79, 0.58);
-  --border: rgba(50, 64, 79, 0.1);
-  --accent: #e65f2e;
-  --font-tiempos: "Tiempos Headline", Georgia, "Times New Roman", serif;
+  --background: #fcf7f4;
+  --foreground: #1f2a35;
+  --accent: #c2410c;
+  --line: rgba(31, 42, 53, 0.35);
+  --line-strong: rgba(31, 42, 53, 0.55);
+  --font-serif: var(--font-source-serif), Georgia, "Times New Roman", serif;
 }
 
 @theme inline {

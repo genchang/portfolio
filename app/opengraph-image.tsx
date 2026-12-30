@@ -12,12 +12,12 @@ export default async function Image() {
         style={{
           width: "100%",
           height: "100%",
-          background: "#fafcfd",
+          background: "#fcf7f4",
           display: "flex",
           flexDirection: "column",
           padding: "72px 88px",
           fontFamily: "Georgia, serif",
-          color: "#32404f",
+          color: "#1f2a35",
           position: "relative",
         }}
       >
@@ -31,12 +31,12 @@ export default async function Image() {
             fontSize: 22,
             letterSpacing: 1.5,
             textTransform: "uppercase",
-            color: "#32404f",
+            color: "#1f2a35",
             marginBottom: 8,
           }}
         >
           <span style={{ fontWeight: 600 }}>Gen Chang</span>
-          <span style={{ color: "rgba(50,64,79,0.55)" }}>
+          <span style={{ color: "rgba(31,42,53,0.55)" }}>
             Product designer + professional dabbler
           </span>
         </div>
@@ -72,7 +72,7 @@ export default async function Image() {
             fontSize: 20,
             letterSpacing: 1.4,
             textTransform: "uppercase",
-            color: "rgba(50,64,79,0.55)",
+            color: "rgba(31,42,53,0.55)",
           }}
         >
           <span
