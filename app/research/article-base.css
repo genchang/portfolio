@@ -1,0 +1,25 @@
+/* The articles were designed without Tailwind's reset, so browser defaults are
+   restored inside them. :where() keeps this weaker than every article rule. */
+:where(.study :not(svg, svg *, img)) {
+  all: revert;
+}
+:where(.study *)::before,
+:where(.study *)::after {
+  all: revert;
+}
+:where(.study :is(svg, img)) {
+  display: revert;
+  vertical-align: revert;
+  max-width: revert;
+}
+:where(.study img) {
+  height: revert;
+}
+.study {
+  -webkit-font-smoothing: auto;
+  -moz-osx-font-smoothing: auto;
+}
+/* Parts of the flagship's diagram that the current choice doesn't use */
+.study [data-off] {
+  display: none !important;
+}

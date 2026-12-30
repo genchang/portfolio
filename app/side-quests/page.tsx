@@ -12,6 +12,17 @@ type Project = {
 
 const projects: Project[] = [
   {
+    name: "ds-fintech",
+    href: "https://kits.genchang.co.za/ds-fintech/",
+    meta: "Design system • React Native • Claude Code • 2026",
+    description:
+      "An AI-ready starter design system for fintech phone apps. I also used it as the test system for my research.",
+    image: {
+      src: "/ds-fintech.webp",
+      alt: "ds-fintech: an AI-ready design system with 72 components, 24 screens and 3 colour modes, shown on two phones running the sample TrueBank app",
+    },
+  },
+  {
     name: "Dotty",
     href: "https://www.dottyapp.co.za/",
     meta: "iPhone app • Swift • Claude Code • 2026",

@@ -22,7 +22,7 @@ export default function HeaderNav({
 
   return (
     <nav
-      className="px-4 md:px-6 py-3 md:py-0 md:h-16 shrink-0"
+      className="sticky top-0 z-20 bg-[#fafcfd] whitespace-nowrap px-4 md:px-6 py-3 md:py-0 md:h-16 shrink-0"
       style={{ borderBottom: "1px solid rgba(50,64,79,0.1)" }}
     >
       <div className="flex items-center justify-between gap-4 md:h-full">
@@ -64,7 +64,7 @@ export default function HeaderNav({
         </div>
 
         {/* Desktop nav links */}
-        <div className="hidden md:flex items-center gap-x-6 lg:gap-x-8">
+        <div className="hidden md:flex items-center gap-x-5 min-[901px]:gap-x-6 lg:gap-x-8">
           {navLinks.map(({ label, href, active, external }) => (
             <Link
               key={label}
