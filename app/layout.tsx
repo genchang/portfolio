@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Gaegu } from "next/font/google";
+import { Geist, Geist_Mono, Gaegu, Source_Serif_4 } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
@@ -16,6 +16,13 @@ const geistMono = Geist_Mono({
 const gaegu = Gaegu({
   variable: "--font-gaegu",
   weight: "400",
+  subsets: ["latin"],
+});
+
+const sourceSerif = Source_Serif_4({
+  variable: "--font-source-serif",
+  style: ["normal", "italic"],
+  axes: ["opsz"],
   subsets: ["latin"],
 });
 
@@ -51,10 +58,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${gaegu.variable} antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${gaegu.variable} ${sourceSerif.variable} antialiased`}
       suppressHydrationWarning
     >
-      <body className="bg-[#fafcfd] text-[#32404f]">
+      <body>
         {children}
         {/* Vercel Analytics only works on Vercel */}
         {!process.env.STATIC_EXPORT && <Analytics />}

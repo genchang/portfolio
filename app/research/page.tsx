@@ -1,10 +1,9 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import SaFlagIcon from "../SaFlagIcon";
-import SiteHeader from "../SiteHeader";
+import SitePage from "../SitePage";
+import s from "../site.module.css";
 import { articleMetadata } from "./articleMetadata";
 import StudyFeature from "./StudyFeature";
-import styles from "./research.module.css";
 
 export const metadata = articleMetadata({
   title: "Independent research",
@@ -71,177 +70,78 @@ const investigations: Investigation[] = [
 
 export default function ResearchPage() {
   return (
-    <div className="min-h-screen flex flex-col">
-      <SiteHeader current="/research" />
-
-      {/* Main content */}
-      <main className="flex-1 px-4 md:px-6">
-        {/* Hero */}
-        <section className="pt-12 max-w-[900px]">
-          <h1
-            className="text-[36px] leading-[42px] md:text-[49.9px] md:leading-[57.2px] tracking-[-0.34px] text-[#32404f] mb-6"
-            style={{ fontFamily: "var(--font-tiempos)", fontWeight: 300 }}
-          >
-            Independent research
-          </h1>
-          <p
-            className="text-[16px] leading-[26px] max-w-[640px]"
-            style={{
-              fontFamily: "var(--font-geist-sans)",
-              fontWeight: 400,
-              color: "rgba(50,64,79,0.78)",
-            }}
-          >
+    <SitePage current="/research">
+      <section className={`${s.intro} ${s.pageHead}`}>
+        <h1>Independent research</h1>
+        <div className={s.say}>
+          <p>
             Exploring the intersection of design systems, AI and evolving design
             workflows through practical experiments.
           </p>
-        </section>
-
-        <hr className={styles.rule} />
-
-        <section>
-          <span className={styles.sectionLabel}>
-            Research study • December 2026
-          </span>
-          <StudyFeature heading="h2">
-            <p className={styles.lead}>
-              An investigation into how AI can work with existing design systems
-              to capture design knowledge, audit inconsistencies and govern
-              change.
-            </p>
-            <p className={styles.small}>
-              Overview • Findings • Practical recommendations
-            </p>
-            <span className={styles.button}>Read the study →</span>
-          </StudyFeature>
-        </section>
-
-        <hr className={styles.rule} />
-
-        <section>
-          <h2 className={styles.detailTitle}>Explore the research in detail</h2>
-          <p className={`${styles.lead} mt-3 mb-6`}>
-            Four investigations into the methods, experiments and findings
-            behind the study.
-          </p>
-          {investigations.map((item, i) => (
-            <InvestigationCard key={item.slug} item={item} number={i + 1} />
-          ))}
-        </section>
-      </main>
-
-      {/* Footer - matches home */}
-      <footer
-        className="flex items-center justify-between px-4 md:px-6 py-[20px] mt-8"
-        style={{ borderTop: "1px solid rgba(50,64,79,0.1)" }}
-      >
-        <div className="flex items-center gap-1">
-          <span
-            className="text-[15px] uppercase leading-[22.5px]"
-            style={{
-              fontFamily: "var(--font-geist-mono)",
-              fontWeight: 400,
-              color: "rgba(50,64,79,0.58)",
-            }}
-          >
-            Designed with
-          </span>
-          <HeartIcon />
-          <span
-            className="text-[15px] uppercase leading-[22.5px]"
-            style={{
-              fontFamily: "var(--font-geist-mono)",
-              fontWeight: 400,
-              color: "rgba(50,64,79,0.58)",
-            }}
-          >
-            by Gen • Cape Town
-          </span>
-          <SaFlagIcon />
         </div>
-      </footer>
-    </div>
-  );
-}
+      </section>
 
-function InvestigationCard({
-  item,
-  number,
-}: {
-  item: Investigation;
-  number: number;
-}) {
-  return (
-    <Link
-      href={`/research/${item.slug}`}
-      className={styles.card}
-      style={
-        {
-          "--tint": item.colours.tint,
-          "--icon": item.colours.icon,
-          "--accent": item.colours.accent,
-        } as CSSProperties
-      }
-    >
-      <span className={styles.icon}>
-        <svg
-          width="30"
-          height="30"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          {item.icon.map((d) => (
-            <path key={d} d={d} />
+      <section className={s.section} style={{ paddingTop: 26 }}>
+        <StudyFeature eyebrow="Research study · December 2026">
+          <p>
+            An investigation into how AI can work with existing design systems to
+            capture design knowledge, audit inconsistencies and govern change.
+          </p>
+          <p className={s.contents}>
+            Overview · Findings · Practical recommendations
+          </p>
+        </StudyFeature>
+      </section>
+
+      <section className={s.section}>
+        <h2>Explore the research in detail</h2>
+        <p className={s.sub}>
+          Four investigations into the methods, experiments and findings behind
+          the study.
+        </p>
+        <div className={s.investigations}>
+          {investigations.map(({ slug, title, description, icon, colours }, i) => (
+            <Link
+              key={slug}
+              href={`/research/${slug}`}
+              className={s.investigation}
+              style={{ "--accent": colours.accent } as CSSProperties}
+            >
+              <span className={s.tile} style={{ background: colours.tint }}>
+                <svg
+                  width="30"
+                  height="30"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke={colours.icon}
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  {icon.map((d) => (
+                    <path key={d} d={d} />
+                  ))}
+                </svg>
+              </span>
+              <div>
+                <span className={s.meta}>Investigation {String(i + 1).padStart(2, "0")}</span>
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </div>
+              <svg className={s.arrow} width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path
+                  d="M4 10H16M11 5L16 10L11 15"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </Link>
           ))}
-        </svg>
-      </span>
-      <div className={styles.cardText}>
-        <span className={styles.meta}>Investigation 0{number}</span>
-        <h3 className={styles.cardTitle}>{item.title}</h3>
-        <p>{item.description}</p>
-      </div>
-      <svg
-        className={styles.arrow}
-        width="20"
-        height="20"
-        viewBox="0 0 20 20"
-        fill="none"
-        aria-hidden="true"
-      >
-        <path
-          d="M4 10H16M11 5L16 10L11 15"
-          stroke="currentColor"
-          strokeWidth="1.6"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
-    </Link>
-  );
-}
-
-function HeartIcon() {
-  return (
-    <svg
-      width="15"
-      height="15"
-      viewBox="0 0 15 15"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className="mx-1"
-      aria-hidden="true"
-    >
-      <path
-        d="M7.5 13C7.5 13 1.5 9.2 1.5 5a3 3 0 0 1 6-0.4A3 3 0 0 1 13.5 5c0 4.2-6 8-6 8Z"
-        stroke="rgba(50,64,79,0.58)"
-        strokeWidth="1"
-        strokeLinejoin="round"
-      />
-    </svg>
+        </div>
+      </section>
+    </SitePage>
   );
 }

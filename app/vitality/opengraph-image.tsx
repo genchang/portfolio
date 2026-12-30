@@ -12,12 +12,12 @@ export default async function Image() {
         style={{
           width: "100%",
           height: "100%",
-          background: "#fafcfd",
+          background: "#fcf7f4",
           display: "flex",
           flexDirection: "column",
           padding: "72px 88px",
           fontFamily: "Georgia, serif",
-          color: "#32404f",
+          color: "#1f2a35",
         }}
       >
         <div
@@ -64,7 +64,7 @@ export default async function Image() {
             fontSize: 20,
             letterSpacing: 1.4,
             textTransform: "uppercase",
-            color: "rgba(50,64,79,0.55)",
+            color: "rgba(31,42,53,0.55)",
           }}
         >
           <span
