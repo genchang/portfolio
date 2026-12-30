@@ -90,3 +90,25 @@
 .study-5 .art section>div:not([class]):not([data-fx]) div:has(>br:only-child){height:18px;line-height:18px;overflow:hidden}
 .study-5 .art #libraries>.small+.grid{align-items:end}
 @media(max-width:560px){.study-5 .art section,.study-5 .art main>section{padding:32px 0 44px}.study-5 .art section.hero,.study-5 .art main>section.hero{padding:0 0 44px}}
+
+/* The workflow diagram reads from the top down: the steps, then the AI workflows,
+   then the shared knowledge (and Figma) they draw on. Reading arrows point up to the
+   steps, updating arrows point down. */
+.study-5 .rd::after{top:-3px;bottom:auto;border-top:0;border-bottom:9px solid #6f8296}
+.study-5 .wr::after{top:auto;bottom:0;border-top:11px solid #c94a1d;border-bottom:0}
+@media(min-width:701px){
+.study-5 .cycle li{display:flex;flex-direction:column}
+.study-5 .cycle .slot{margin-top:auto}
+.study-5 .cycle .link{top:10px;bottom:4px}
+.study-5 .cycle .link>span{top:12px}
+.study-5 .cycle li+li::before{top:23px}
+.study-5 .cycle li+li::after{top:18px}
+.study-5 .loops{margin:30px 0 12px}
+.study-5 .loop{margin-bottom:0;border-top:2px solid #1f2a35;border-bottom:0;border-radius:10px 10px 0 0}
+.study-5 .loop::before{top:auto;bottom:-7px;border-top:9px solid #1f2a35;border-bottom:0}
+.study-5 .loop>span{top:-11px;bottom:auto;background:#fffdfb}
+}
+@media(max-width:700px){
+.study-5 .pieces>*{order:0!important}
+.study-5 .pieces>.mid{margin-top:8px}
+}
