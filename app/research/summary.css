@@ -1,0 +1,557 @@
+/* The two-minute summary of the flagship study: the popup (summary.html) and,
+   at the end, the links that open it from the study itself. */
+html:has(.summary[open]) {
+  overflow: hidden;
+}
+.summary {
+  width: min(760px, calc(100vw - 48px));
+  max-width: none;
+  max-height: none;
+  margin: 48px auto auto;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: #fffdfb;
+  box-shadow: 0 24px 60px rgba(31, 42, 53, 0.28);
+  color: var(--foreground);
+}
+.summary::backdrop {
+  background: rgba(31, 42, 53, 0.55);
+}
+.summary .sheet {
+  max-height: calc(100dvh - 96px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0 36px 34px;
+  border-radius: inherit;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.summary .close:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.summary .head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 -36px;
+  padding: 26px 36px 14px;
+  background: #fffdfb;
+}
+.summary .head h2 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 640;
+  letter-spacing: -.018em;
+  color: var(--foreground);
+  font-size: 28px;
+  line-height: 1.2;
+}
+.summary .close {
+  width: 44px;
+  height: 44px;
+  margin: -8px -12px -8px 0;
+  padding: 11px;
+  border: 0;
+  background: none;
+  color: var(--foreground);
+  cursor: pointer;
+  border-radius: 8px;
+}
+.summary .close:hover {
+  background: #f0f0ef;
+}
+.summary .close svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+}
+.summary .sheet p {
+  margin: 0;
+  font-size: inherit;
+  line-height: inherit;
+  max-width: none;
+}
+.summary .sheet p+p {
+  margin-top: 10px;
+}
+.summary .opening p:first-child {
+  font-size: 17px;
+  line-height: 1.55;
+}
+.summary .finding {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 0 18px;
+  margin: 26px 0 0;
+  padding: 26px 0 0;
+  border: 0;
+  border-top: 1px solid #dedbd6;
+}
+.summary .icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: #f0f0ef;
+  color: var(--accent);
+}
+.summary .icon svg {
+  width: 22px;
+  height: 22px;
+}
+.summary .sheet h3 {
+  margin: 0 0 10px;
+  padding: 7px 0 0;
+  font: 640 20px/1.3 var(--font-serif);
+  letter-spacing: -.012em;
+  color: var(--foreground);
+  text-wrap: balance;
+}
+.summary .sheet ul,
+.summary .sheet ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.summary .sheet li {
+  list-style: none;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.summary .sheet li::before,
+.summary .sheet li::after {
+  content: none;
+}
+.summary .mark {
+  flex: none;
+  display: block;
+  width: 20px;
+  height: 20px;
+  color: var(--accent);
+}
+.summary .mark svg,
+.summary .arrow svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.summary .sheet .visual {
+  margin: 16px 0;
+  padding: 18px;
+  border-radius: 10px;
+  background: #f6f5f3;
+}
+.summary .sheet .visual p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+/* 68 builds */
+.summary .sheet .builds-head{
+display: flex;
+align-items: baseline;
+gap: 7px;
+font-weight: 500;
+}
+.summary .builds-head span {
+margin-left: auto;
+}
+.summary .builds-head b {
+font: 640 26px/1 var(--font-serif);
+}
+.summary .builds-head span b {
+color: var(--accent);
+}
+.summary .builds {
+display: grid;
+grid-template-columns: repeat(34, 1fr);
+gap: 4px;
+margin: 14px 0 16px;
+}
+.summary .builds i {
+aspect-ratio: 1;
+border-radius: 3px;
+background: #d3d6d9;
+}
+.summary .builds .by-tests,
+.summary .builds-key .by-tests::before {
+background: var(--accent);
+}
+.summary .builds .by-system,
+.summary .builds-key .by-system::before {
+background: #e59a6f;
+}
+.summary .builds .by-ai,
+.summary .builds-key .by-ai::before {
+background: var(--foreground);
+}
+.summary .sheet .builds-key {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 14px;
+}
+.summary .sheet .builds-key li {
+display: grid;
+grid-template-columns: 12px auto;
+align-items: center;
+justify-content: start;
+gap: 2px 7px;
+}
+.summary .sheet .builds-key li::before {
+content: '';
+width: 12px;
+height: 12px;
+border-radius: 3px;
+}
+.summary .builds-key b {
+font-weight: 600;
+font-size: 16px;
+}
+.summary .builds-key li {
+align-content: start;
+}
+.summary .builds-key li span {
+grid-column: 2;
+}
+
+/* two screens */
+.summary .sheet .screens{
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 16px;
+}
+.summary .screen {
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 12px;
+}
+.summary .phone {
+box-sizing: border-box;
+width: 124px;
+height: 142px;
+padding: 12px 10px;
+border-radius: 14px 14px 0 0;
+border: 1.5px solid #c3c8cc;
+border-bottom: 0;
+background: #fff;
+display: flex;
+flex-direction: column;
+gap: 8px;
+}
+.summary .bar {
+width: 44%;
+height: 7px;
+border-radius: 4px;
+background: var(--foreground);
+}
+.summary .card {
+flex: 1;
+border-radius: 6px;
+background: #e9ecef;
+}
+.summary .picker {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 2px;
+padding: 2px;
+height: 16px;
+border-radius: 6px;
+background: #e5b498;
+}
+.summary .picker i {
+border-radius: 4px;
+}
+.summary .picker i:first-child {
+background: var(--accent);
+}
+.summary .sheet .screen p {
+display: flex;
+align-items: flex-start;
+gap: 6px;
+font-weight: 500;
+}
+.summary .right .mark {
+color: #2f6b4f;
+}
+
+/* feedback to knowledge */
+.summary .sheet .steps{
+display: grid;
+grid-template-columns: repeat(4, 1fr);
+gap: 26px;
+}
+.summary .sheet .steps li {
+position: relative;
+display: flex;
+flex-direction: column;
+gap: 8px;
+font-weight: 500;
+font-size: 13.5px;
+}
+.summary .sheet .steps li+li::before {
+content: '';
+position: absolute;
+left: -19px;
+top: 6px;
+width: 7px;
+height: 7px;
+border: solid #8a939b;
+border-width: 1.5px 1.5px 0 0;
+transform: rotate(45deg);
+}
+
+/* libraries to Storybook */
+.summary .sheet .journey{
+display: flex;
+align-items: center;
+gap: 12px;
+}
+.summary .sheet .journey p {
+font-weight: 600;
+padding: 10px 14px;
+border: 1px solid #d3d6d9;
+border-radius: 8px;
+background: #fff;
+}
+.summary .arrow {
+flex: none;
+width: 18px;
+height: 18px;
+color: #8a939b;
+}
+.summary .sheet .journey ul {
+display: grid;
+gap: 7px;
+flex: 1;
+}
+.summary .sheet .journey li {
+padding: 0 0 0 12px;
+border-left: 3px solid var(--accent);
+font-weight: 500;
+}
+
+/* where AI could help */
+.summary .sheet .ideas{
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 10px;
+margin: 16px 0;
+}
+.summary .sheet .ideas li {
+display: flex;
+gap: 11px;
+padding: 13px 14px;
+border: 1px solid #dedbd6;
+border-radius: 10px;
+line-height: 1.45;
+}
+.summary .closing {
+margin: 28px 0 22px;
+padding: 20px 22px;
+border-radius: 10px;
+background: #e9edf2;
+}
+.summary .sheet .closing-line {
+font: 640 19px/1.4 var(--font-serif);
+letter-spacing: -.01em;
+}
+.summary .links {
+display: flex;
+flex-wrap: wrap;
+justify-content: space-between;
+gap: 12px 24px;
+}
+.summary .links a {
+display: inline-flex;
+align-items: center;
+gap: 6px;
+font-weight: 500;
+color: var(--accent);
+text-decoration: none;
+border-bottom: 1.5px solid currentColor;
+padding-bottom: 2px;
+}
+.summary .links a:hover {
+color: #8f2f08;
+}
+.summary .links a:focus-visible {
+outline: 2px solid var(--accent);
+outline-offset: 4px;
+}
+.summary .link-arrow {
+width: 16px;
+height: 16px;
+flex: none;
+}
+@media (max-width:600px) {
+.summary {
+width: calc(100vw - 24px);
+margin-top: 16px;
+}
+.summary .sheet {
+max-height: calc(100dvh - 32px);
+padding: 0 18px 22px;
+font-size: 14px;
+line-height: 1.55;
+}
+.summary .head {
+margin: 0 -18px;
+padding: 16px 18px 10px;
+}
+.summary .head h2 {
+font-size: 22px;
+}
+.summary .opening p:first-child {
+font-size: 15px;
+}
+.summary .finding {
+grid-template-columns: 34px minmax(0, 1fr);
+gap: 0 12px;
+margin-top: 22px;
+padding-top: 22px;
+}
+.summary .icon {
+width: 34px;
+height: 34px;
+border-radius: 9px;
+}
+.summary .icon svg {
+width: 19px;
+height: 19px;
+}
+.summary .sheet h3 {
+font-size: 17.5px;
+padding-top: 5px;
+}
+.summary .finding>div {
+display: contents;
+}
+.summary .finding h3 {
+align-self: center;
+}
+.summary .finding>div>:not(h3) {
+grid-column: 1/-1;
+}
+.summary .sheet li,
+.summary .sheet .visual p {
+font-size: 13px;
+}
+.summary .sheet .visual {
+padding: 14px;
+margin: 14px 0;
+}
+.summary .builds {
+grid-template-columns: repeat(17, 1fr);
+}
+.summary .builds-head b {
+font-size: 22px;
+}
+.summary .sheet .builds-key {
+grid-template-columns: 1fr;
+gap: 7px;
+}
+.summary .sheet .builds-key li {
+grid-template-columns: 12px 12px auto;
+}
+.summary .builds-key li span {
+grid-column: 3;
+}
+.summary .phone {
+width: 104px;
+height: 122px;
+}
+.summary .sheet .steps {
+grid-template-columns: 1fr;
+gap: 34px;
+}
+.summary .sheet .steps li {
+align-items: center;
+text-align: center;
+gap: 5px;
+font-size: 13px;
+}
+.summary .sheet .steps li+li::before {
+left: calc(50% - 4px);
+top: -23px;
+transform: rotate(135deg);
+}
+.summary .sheet .journey {
+flex-direction: column;
+align-items: stretch;
+gap: 8px;
+}
+.summary .sheet .journey p {
+text-align: center;
+}
+.summary .arrow {
+align-self: center;
+transform: rotate(90deg);
+}
+.summary .sheet .journey ul {
+width: max-content;
+margin: 4px auto 2px;
+}
+.summary .sheet .ideas {
+grid-template-columns: 1fr;
+gap: 8px;
+}
+.summary .sheet .ideas li {
+padding: 11px 12px;
+}
+.summary .closing {
+padding: 16px;
+margin: 22px 0 18px;
+}
+.summary .sheet .closing-line {
+font-size: 17px;
+}
+}
+
+/* The links on the study: in the side panel, or under the intro line where the panel is hidden */
+.study .art .summary-link {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 18px;
+  padding: 0 0 2px;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: 600 15px/1.5 var(--font-geist-sans), system-ui, sans-serif;
+  cursor: pointer;
+}
+.study .art .summary-link span {
+  padding-bottom: 1px;
+  border-bottom: 1.5px solid currentColor;
+}
+.study .art .summary-link svg {
+  width: 1.1em;
+  height: 1.1em;
+}
+.study .art .summary-link:hover {
+  color: #8f3412;
+}
+.study .art .summary-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.study .art main .summary-link {
+  display: none;
+}
+@media (max-width: 850px) {
+  .study .art main .summary-link {
+    display: flex;
+    margin: 14px 0 22px;
+    padding: 6px 0;
+  }
+}

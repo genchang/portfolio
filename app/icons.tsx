@@ -22,6 +22,14 @@ export function ArrowRight({ className }: IconProps) {
   );
 }
 
+export function Clock({ className }: IconProps) {
+  return (
+    <svg className={className} width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M21.5 12A9.5 9.5 0 1 1 2.5 12A9.5 9.5 0 0 1 21.5 12M12 6.5V12L9 15" strokeWidth="2" {...line} />
+    </svg>
+  );
+}
+
 export function Heart({ className }: IconProps) {
   return (
     <svg className={className} width="15" height="15" viewBox="0 0 15 15" fill="none" role="img" aria-label="love">
