@@ -102,6 +102,9 @@
 .study-5 .figlinks .rd{top:10px}
 .study-5 .figlinks .rd>span{top:3px}
 .study-5 .figlinks .wr{bottom:13px}
+/* The request buttons sit in the middle, over the steps. */
+.study-5 .pieces .reqhead{text-align:center}
+.study-5 .pieces .tabs{justify-content:center}
 @media(min-width:701px){
 .study-5 .cycle li{display:flex;flex-direction:column}
 .study-5 .cycle .slot{margin-top:auto}

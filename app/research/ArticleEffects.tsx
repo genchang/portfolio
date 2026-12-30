@@ -104,7 +104,7 @@ function workflowDiagram(root: HTMLElement) {
   const figma = root.querySelector<HTMLElement>("[data-toggle-fig]");
   if (!figma) return;
 
-  const state = { arch: "2", fig: false };
+  const state = { arch: "0", fig: false };
   const update = () => {
     requests.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.arch === state.arch)));
     figma.setAttribute("aria-checked", String(state.fig));
