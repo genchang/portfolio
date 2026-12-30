@@ -3,6 +3,8 @@ import HomeHero from "./HomeHero";
 import HoverVideo from "./HoverVideo";
 import SaFlagIcon from "./SaFlagIcon";
 import SiteHeader from "./SiteHeader";
+import StudyFeature from "./research/StudyFeature";
+import styles from "./research/research.module.css";
 
 export default function Home() {
   return (
@@ -13,7 +15,21 @@ export default function Home() {
       <main className="flex-1 px-4 md:px-6">
         <HomeHero />
 
+        <section className="pt-8">
+          <h2 className={styles.sectionLabel}>Latest research</h2>
+          <StudyFeature heading="h3" eyebrow="Independent research • 2026">
+            <p className={styles.lead}>
+              Exploring AI-assisted design governance, knowledge engineering and
+              the evolution of existing design systems.
+            </p>
+            <span className={styles.textLink}>Explore the research →</span>
+          </StudyFeature>
+        </section>
+
+        <hr className={styles.rule} />
+
         {/* Project cards */}
+        <h2 className={styles.sectionLabel}>Selected work</h2>
         <section className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-6">
           {/* Card 1 - Discovery Vitality */}
           <Link href="/vitality" className="flex flex-col gap-2 group">

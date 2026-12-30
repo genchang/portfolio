@@ -1,6 +1,5 @@
 import Link from "next/link";
 import SiteHeader from "../SiteHeader";
-import { visibleKits } from "../ui-kits/kits";
 import SaFlagIcon from "../SaFlagIcon";
 
 export default function AboutPage() {
@@ -38,20 +37,18 @@ export default function AboutPage() {
                 vibe coding my way through app concepts, experimenting with
                 3D printing, and hyperfixating on new hobbies and crafts.
               </p>
-              {visibleKits.length > 0 && (
-                <p>
-                  I also make AI-ready starter design systems, which you can
-                  find under{" "}
-                  <Link
-                    href="/ui-kits"
-                    className="hover:text-[#e65f2e] transition-colors"
-                    style={{ fontWeight: 600, color: "#32404f" }}
-                  >
-                    UI kits
-                  </Link>
-                  .
-                </p>
-              )}
+              <p>
+                I also make AI-ready starter design systems, which you can
+                find under{" "}
+                <Link
+                  href="/side-quests"
+                  className="hover:text-[#e65f2e] transition-colors"
+                  style={{ fontWeight: 600, color: "#32404f" }}
+                >
+                  Side quests
+                </Link>
+                .
+              </p>
               <p>
                 Outside of design, you&apos;ll usually find me gaming,
                 online shopping, failing at{" "}

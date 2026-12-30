@@ -1,0 +1,215 @@
+.container {
+  container-type: inline-size;
+}
+
+.sectionLabel {
+  display: block;
+  margin-bottom: 20px;
+  font-family: var(--font-geist-mono);
+  font-size: 15px;
+  line-height: 22.5px;
+  text-transform: uppercase;
+  color: rgba(50, 64, 79, 0.68);
+}
+
+.rule {
+  height: 1px;
+  margin: 48px 0;
+  border: 0;
+  background: rgba(50, 64, 79, 0.1);
+}
+
+.meta {
+  font-family: var(--font-geist-mono);
+  font-size: 13px;
+  line-height: 20px;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  color: rgba(50, 64, 79, 0.68);
+}
+
+.lead {
+  max-width: 600px;
+  font-size: 16px;
+  line-height: 26px;
+  color: rgba(50, 64, 79, 0.78);
+}
+
+.small {
+  max-width: 600px;
+  font-size: 14px;
+  line-height: 22px;
+  color: rgba(50, 64, 79, 0.78);
+}
+
+/* Flagship study */
+
+.study {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+  font-family: var(--font-geist-sans);
+  transition: color 0.15s;
+}
+
+.study:hover {
+  color: #e65f2e;
+}
+
+.thumbnail {
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid rgba(50, 64, 79, 0.1);
+  background: #f4f7f9;
+}
+
+.studyText {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Sized from the column, so the title always stays on one line */
+.studyTitle {
+  font-family: var(--font-tiempos);
+  font-weight: 300;
+  font-size: min(36px, calc((50cqi - 12px) / 14.2));
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.textLink {
+  margin-top: 4px;
+  font-size: 16px;
+  line-height: 24px;
+  color: #c94a1d;
+}
+
+.button {
+  align-self: flex-start;
+  margin-top: 4px;
+  padding: 10px 16px;
+  border-radius: 6px;
+  background: #32404f;
+  color: #fff;
+  font-size: 16px;
+  line-height: 24px;
+  transition: background 0.15s;
+}
+
+.study:hover .button {
+  background: #c94a1d;
+}
+
+/* Investigations: each sets its own colours, --tint, --icon and --accent */
+
+.detailTitle {
+  font-family: var(--font-tiempos);
+  font-weight: 300;
+  font-size: 32px;
+  line-height: 40px;
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: 16px;
+  padding: 16px 24px 16px 16px;
+  border: 1px solid #dce3e9;
+  border-radius: 10px;
+  background: #fff;
+  font-family: var(--font-geist-sans);
+  transition:
+    color 0.2s,
+    border-color 0.2s;
+}
+
+.card:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.icon {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 120px;
+  height: 76px;
+  border-radius: 6px;
+  background: var(--tint);
+  color: var(--icon);
+}
+
+.cardText {
+  flex: 1;
+  min-width: 0;
+}
+
+.cardText .meta {
+  color: var(--accent);
+}
+
+.cardTitle {
+  margin: 2px 0 4px;
+  font-family: var(--font-tiempos);
+  font-weight: 300;
+  font-size: 22px;
+  line-height: 30px;
+}
+
+.cardText p {
+  max-width: 600px;
+  font-size: 15px;
+  line-height: 22px;
+  color: rgba(50, 64, 79, 0.78);
+}
+
+.arrow {
+  flex: none;
+  color: var(--accent);
+}
+
+@media (max-width: 767px) {
+  .rule {
+    margin: 40px 0;
+  }
+
+  .study {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .studyTitle {
+    font-size: min(24px, calc(100cqi / 14.2));
+  }
+
+  .detailTitle {
+    font-size: 24px;
+    line-height: 32px;
+  }
+
+  .card {
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 12px;
+    padding: 12px;
+  }
+
+  .icon {
+    width: 72px;
+    height: 56px;
+  }
+
+  .cardTitle {
+    font-size: 18px;
+    line-height: 26px;
+  }
+
+  .arrow {
+    align-self: center;
+  }
+}
