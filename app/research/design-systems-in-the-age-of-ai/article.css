@@ -94,13 +94,21 @@
 /* The workflow diagram reads from the top down: the steps, then the AI workflows,
    then the shared knowledge (and Figma) they draw on. Reading arrows point up to the
    steps, updating arrows point down. */
-.study-5 .rd::after{top:-3px;bottom:auto;border-top:0;border-bottom:9px solid #6f8296}
-.study-5 .wr::after{top:auto;bottom:0;border-top:11px solid #c94a1d;border-bottom:0}
+.study-5 .rd::after{top:-8px;bottom:auto;border-top:0;border-bottom:9px solid #6f8296}
+.study-5 .wr::after{top:auto;bottom:-10px;border-top:11px solid #c94a1d;border-bottom:0}
+/* Each line stops where its arrowhead begins, so it can't show past the tip. */
+.study-5 .midlinks .rd{height:19px;margin-top:9px}
+.study-5 .midlinks .wr{height:16px;margin-top:2px}
+.study-5 .figlinks .rd{top:10px}
+.study-5 .figlinks .rd>span{top:3px}
+.study-5 .figlinks .wr{bottom:13px}
 @media(min-width:701px){
 .study-5 .cycle li{display:flex;flex-direction:column}
 .study-5 .cycle .slot{margin-top:auto}
-.study-5 .cycle .link{top:10px;bottom:4px}
+.study-5 .cycle .rd{top:17px;bottom:4px}
+.study-5 .cycle .wr{top:10px;bottom:14px}
 .study-5 .cycle .link>span{top:12px}
+.study-5 .cycle .rd>span{top:5px}
 .study-5 .cycle li+li::before{top:23px}
 .study-5 .cycle li+li::after{top:18px}
 .study-5 .loops{margin:30px 0 12px}
