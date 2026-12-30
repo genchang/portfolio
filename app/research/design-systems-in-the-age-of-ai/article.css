@@ -90,3 +90,40 @@
 .study-5 .art section>div:not([class]):not([data-fx]) div:has(>br:only-child){height:18px;line-height:18px;overflow:hidden}
 .study-5 .art #libraries>.small+.grid{align-items:end}
 @media(max-width:560px){.study-5 .art section,.study-5 .art main>section{padding:32px 0 44px}.study-5 .art section.hero,.study-5 .art main>section.hero{padding:0 0 44px}}
+
+/* The workflow diagram reads from the top down: the steps, then the AI workflows,
+   then the shared knowledge (and Figma) they draw on. Reading arrows point up to the
+   steps, updating arrows point down. */
+.study-5 .rd::after{top:-8px;bottom:auto;border-top:0;border-bottom:9px solid #6f8296}
+.study-5 .wr::after{top:auto;bottom:-10px;border-top:11px solid #c94a1d;border-bottom:0}
+/* Each line stops where its arrowhead begins, so it can't show past the tip. */
+.study-5 .midlinks .rd{height:19px;margin-top:9px}
+.study-5 .midlinks .wr{height:16px;margin-top:2px}
+.study-5 .figlinks .rd{top:10px}
+.study-5 .figlinks .rd>span{top:3px}
+.study-5 .figlinks .wr{bottom:13px}
+/* The request buttons sit in the middle, over the steps. */
+.study-5 .pieces .reqhead{text-align:center}
+.study-5 .pieces .tabs{justify-content:center;margin-bottom:56px}
+.study-5 .pieces .btn{border-color:#c9b3a1;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.study-5 .pieces .btn:hover{border-color:#c2410c;color:#9a3412}
+.study-5 .pieces .btn[aria-pressed=true]{background:#fbe6dc;border-color:#c2410c;box-shadow:inset 0 0 0 1px #c2410c;color:#8f3412!important}
+@media(min-width:701px){
+.study-5 .cycle li{display:flex;flex-direction:column}
+.study-5 .cycle .slot{margin-top:auto}
+.study-5 .cycle .rd{top:17px;bottom:4px}
+.study-5 .cycle .wr{top:10px;bottom:14px}
+.study-5 .cycle .link>span{top:12px}
+.study-5 .cycle .rd>span{top:5px}
+.study-5 .cycle li+li::before{top:23px}
+.study-5 .cycle li+li::after{top:18px}
+.study-5 .loops{margin:30px 0 12px}
+.study-5 .loop{margin-bottom:0;border-top:2px solid #1f2a35;border-bottom:0;border-radius:10px 10px 0 0}
+.study-5 .loop::before{top:auto;bottom:-7px;border-top:9px solid #1f2a35;border-bottom:0}
+.study-5 .loop>span{top:-11px;bottom:auto;background:#fffdfb}
+}
+@media(max-width:700px){
+.study-5 .pieces>*{order:0!important}
+.study-5 .pieces>.mid{margin-top:8px}
+.study-5 .pieces>.tabs{margin-bottom:40px}
+}
