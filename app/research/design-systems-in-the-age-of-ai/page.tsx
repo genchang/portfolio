@@ -1,4 +1,5 @@
 import Article from "../Article";
+import Summary from "../Summary";
 import { articleMetadata } from "../articleMetadata";
 import "./article.css";
 
@@ -12,5 +13,10 @@ export const metadata = articleMetadata({
 });
 
 export default function Page() {
-  return <Article slug={SLUG} scope="study-5" />;
+  return (
+    <>
+      <Article slug={SLUG} scope="study-5" />
+      <Summary />
+    </>
+  );
 }

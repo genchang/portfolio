@@ -1,15 +1,17 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import HoverVideo from "../HoverVideo";
-import { ArrowRight } from "../icons";
+import { ArrowRight, Clock } from "../icons";
 import s from "../site.module.css";
+import Summary from "./Summary";
 
 export const STUDY_HREF = "/research/design-systems-in-the-age-of-ai";
 
 // The flagship study with its thumbnail, shown on the home and Research pages.
+// The whole card opens the study, apart from the button for its summary.
 export default function StudyFeature({ eyebrow, children }: { eyebrow: string; children: ReactNode }) {
   return (
-    <Link href={STUDY_HREF} className={s.study}>
+    <div className={s.study}>
       <span className={s.picture}>
         <HoverVideo
           src="/research/study-thumbnail.mp4"
@@ -22,10 +24,18 @@ export default function StudyFeature({ eyebrow, children }: { eyebrow: string; c
         <span className={s.meta}>{eyebrow}</span>
         <h3>Design systems in the age of AI</h3>
         {children}
-        <span className={s.arrowLink}>
-          Read the study <ArrowRight />
-        </span>
+        <div className={s.studyLinks}>
+          <Link href={STUDY_HREF} className={s.arrowLink}>
+            Read the study <ArrowRight />
+          </Link>
+          <span>or</span>
+          <button type="button" aria-haspopup="dialog" data-summary-open="">
+            <Clock />
+            <span>2-min summary</span>
+          </button>
+        </div>
       </div>
-    </Link>
+      <Summary />
+    </div>
   );
 }
