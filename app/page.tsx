@@ -1,7 +1,9 @@
 import Link from "next/link";
 import HoverVideo from "./HoverVideo";
-import { ArrowUpRight } from "./icons";
+import { ArrowRight, ArrowUpRight } from "./icons";
 import SitePage from "./SitePage";
+import { HARNESS } from "./research/harness";
+import HarnessArt from "./research/HarnessArt";
 import StudyFeature from "./research/StudyFeature";
 import s from "./site.module.css";
 
@@ -31,6 +33,19 @@ export default function Home() {
             evolve their systems.
           </p>
         </StudyFeature>
+        <Link href={HARNESS.href} className={s.followUp}>
+          <span className={s.picture}>
+            <HarnessArt />
+          </span>
+          <div>
+            <span className={s.meta}>Continuing the research</span>
+            <h3>{HARNESS.title}</h3>
+            <p>{HARNESS.description}</p>
+            <span className={s.arrowLink}>
+              Explore the next phase <ArrowRight />
+            </span>
+          </div>
+        </Link>
       </section>
 
       <section className={s.section}>
