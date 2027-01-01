@@ -9,7 +9,7 @@ export const STUDY_HREF = "/research/design-systems-in-the-age-of-ai";
 
 // The flagship study with its thumbnail, shown on the home and Research pages.
 // The whole card opens the study, apart from the button for its summary.
-export default function StudyFeature({ eyebrow, children }: { eyebrow: string; children: ReactNode }) {
+export default function StudyFeature({ eyebrow, children }: { eyebrow?: string; children: ReactNode }) {
   return (
     <div className={s.study}>
       <span className={s.picture}>
@@ -21,7 +21,7 @@ export default function StudyFeature({ eyebrow, children }: { eyebrow: string; c
         />
       </span>
       <div>
-        <span className={s.meta}>{eyebrow}</span>
+        {eyebrow && <span className={s.meta}>{eyebrow}</span>}
         <h3>Design systems in the age of AI</h3>
         {children}
         <div className={s.studyLinks}>

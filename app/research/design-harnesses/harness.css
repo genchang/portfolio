@@ -1,0 +1,598 @@
+/* The design harness article. The diagrams set their own positions; this file
+   holds the type, the motion and the stacked layout for tablets and phones. */
+/* The artwork was drawn without Tailwind's resets. */
+.harness :where(*) {
+  box-sizing: content-box;
+}
+.harness :where(button) {
+  box-sizing: border-box;
+  font-size: 13.3333px;
+  line-height: normal;
+}
+.harness :where(a) {
+  text-decoration-line: underline;
+}
+.harness :where(svg) {
+  display: inline;
+  vertical-align: baseline;
+}
+
+.harness {
+  line-height: normal;
+  width: 100%;
+  overflow-x: clip;
+  background: #fcf7f4;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+.harness h1,
+.harness h2,
+.harness h3,
+.harness h4,
+.harness .sf {
+  font-family: var(--font-serif);
+}
+
+.harness a {
+  color: #a94421;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+.harness a:hover {
+  color: #1f2a35;
+}
+
+.harness .eb {
+  font-size: 12px;
+  line-height: 20px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.harness button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.harness button:focus-visible {
+  outline: 3px solid #c94a1d;
+  outline-offset: 3px;
+}
+
+.harness .vc {
+  transition:
+    opacity 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.harness .vc.off {
+  opacity: 0.28;
+}
+
+.harness .vc.on1,
+.harness .vc.on2 {
+  box-shadow:
+    0 0 0 3px var(--c),
+    0 0 0 10px var(--h);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .harness .vc.on1 {
+    animation: harness-popA 0.6s cubic-bezier(0.3, 1.5, 0.5, 1);
+  }
+
+  .harness .vc.on2 {
+    animation: harness-popB 0.6s cubic-bezier(0.3, 1.5, 0.5, 1);
+  }
+
+  @keyframes harness-popA {
+    from {
+      transform: scale(0.93);
+    }
+    60% {
+      transform: scale(1.035);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+
+  @keyframes harness-popB {
+    from {
+      transform: scale(0.93);
+    }
+    60% {
+      transform: scale(1.035);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+
+  .harness .hl {
+    animation:
+      harness-hlIn 0.45s ease-out,
+      harness-hlPulse 2.2s ease-in-out 0.45s infinite;
+  }
+
+  @keyframes harness-hlIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes harness-hlPulse {
+    50% {
+      opacity: 0.55;
+    }
+  }
+}
+
+.harness button:focus-visible,
+.harness .sc:focus-visible {
+  outline: 3px solid #c94a1d;
+  outline-offset: 3px;
+}
+
+.harness .pk {
+  transition: background-color 0.2s ease;
+}
+.harness .pk:hover {
+  background-color: rgba(255, 255, 255, 0.6) !important;
+}
+
+.harness .dk button:focus-visible {
+  outline-color: #f0b795;
+}
+
+.harness .cp h4 {
+  text-wrap: balance;
+}
+.harness .cp p {
+  text-wrap: pretty;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .harness .mv {
+    transition:
+      left 0.9s cubic-bezier(0.6, 0, 0.2, 1),
+      top 0.9s cubic-bezier(0.6, 0, 0.2, 1),
+      width 0.9s cubic-bezier(0.6, 0, 0.2, 1),
+      height 0.9s cubic-bezier(0.6, 0, 0.2, 1),
+      font-size 0.9s cubic-bezier(0.6, 0, 0.2, 1),
+      opacity 0.5s ease,
+      background-color 0.6s ease,
+      border-color 0.6s ease,
+      color 0.6s ease,
+      box-shadow 0.6s ease;
+  }
+
+  .harness .mv.slow {
+    transition-duration: 0.9s, 0.9s, 0.9s, 0.9s, 0.9s, 0.5s, 1.7s, 1.7s, 1.7s, 1.7s;
+  }
+
+  .harness .mv.quick {
+    transition-duration: 0.4s, 0.4s, 0.4s, 0.4s, 0.4s, 0.2s, 0.4s, 0.4s, 0.4s, 0.4s;
+  }
+
+  .harness .seg {
+    transition: transform 0.5s cubic-bezier(0.3, 1.2, 0.5, 1);
+  }
+
+  .harness .fade {
+    transition:
+      opacity 0.5s ease,
+      color 0.6s ease;
+  }
+
+  .harness .mv.late {
+    transition-delay: 0.6s;
+  }
+
+  .harness .dot {
+    transition: all 0.5s ease 0.15s;
+  }
+
+  .harness .tag {
+    transition:
+      opacity 0.3s ease,
+      background-color 0.3s ease,
+      color 0.3s ease;
+  }
+
+  .harness .fly {
+    transition: all 0.8s cubic-bezier(0.6, 0, 0.2, 1);
+  }
+
+  .harness .scr {
+    transition:
+      opacity 0.4s ease,
+      transform 0.4s ease,
+      box-shadow 0.25s ease;
+  }
+
+  .harness .cp {
+    animation: harness-cp 0.5s ease-out;
+  }
+
+  @keyframes harness-cp {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+/* stacked layout under 1000px (.ph), phone type under 600px (.sm) */
+.harness .lg {
+  display: none;
+}
+.harness .cp {
+  transition: opacity 0.4s ease;
+}
+
+.harness.ph .vw {
+  height: auto !important;
+}
+
+.harness.ph .ex {
+  position: static !important;
+  margin: 0 var(--m) !important;
+  width: auto !important;
+  height: auto !important;
+  transform: none !important;
+  padding: 28px var(--q) !important;
+  gap: 20px !important;
+}
+
+.harness.ph .exp {
+  display: flex;
+  flex-direction: column;
+}
+.harness.ph .exh {
+  display: contents !important;
+}
+.harness.ph .exh > p {
+  order: 3;
+  margin-top: 14px !important;
+}
+
+.harness.ph .exr {
+  flex-direction: column !important;
+  align-items: stretch !important;
+  height: auto !important;
+  gap: 20px !important;
+}
+
+.harness.ph .vb {
+  transform: scale(var(--vs));
+  transform-origin: top left;
+  margin: 0 0 calc((var(--vs) - 1) * 560px) var(--vl) !important;
+}
+
+.harness.ph .dk {
+  height: auto !important;
+  padding-top: 44px;
+}
+
+.harness.ph .s1,
+.harness.ph .s2,
+.harness.ph .s3 {
+  position: static !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  transform: none !important;
+  overflow: visible !important;
+}
+
+.harness.ph .s3 {
+  display: flex;
+  flex-direction: column;
+}
+
+.harness.ph .s3 > .hd {
+  position: static !important;
+  width: auto !important;
+  margin: 0 var(--p) !important;
+}
+
+.harness.ph .s3 > h3.hd {
+  margin-top: 8px !important;
+}
+.harness.ph .s3 > .it {
+  margin: 8px var(--p) 28px !important;
+}
+
+.harness.ph .stg {
+  order: 2;
+  position: relative;
+  height: var(--sh);
+  background: #fffdfb;
+  overflow: hidden;
+}
+
+.harness.ph .stg > .bg {
+  display: none;
+}
+
+.harness.ph .stg > .dg {
+  left: calc(50% - 380px * var(--ss)) !important;
+  top: 10px !important;
+  transform: scale(var(--ss)) !important;
+}
+
+.harness.ph .ctl {
+  order: 3;
+  position: static !important;
+  width: auto !important;
+  padding: 10px var(--p) 0;
+  gap: 8px !important;
+}
+
+.harness.ph .ctl > div:first-child {
+  margin: 0 !important;
+  gap: 6px;
+}
+.harness.ph .ctl > div:first-child button {
+  flex: 1;
+  width: auto !important;
+  min-width: 0;
+}
+.harness.ph .ctl > div:first-child span {
+  width: 100% !important;
+}
+
+.harness.ph .ctl > div:last-child {
+  flex-direction: row-reverse;
+  justify-content: space-between;
+}
+
+.harness.ph .ctl > div:last-child button:last-child {
+  border: 1px solid #5c6b7a !important;
+  min-width: 96px;
+}
+
+.harness.ph .stp {
+  order: 4;
+  position: static !important;
+  width: auto !important;
+  max-width: 620px;
+  padding: 0 var(--p);
+  display: grid;
+}
+/* every step shares one cell, so the page below never jumps */
+.harness.ph .stp .cp {
+  grid-area: 1/1;
+  min-width: 0;
+  padding: 28px 0 44px;
+}
+
+.harness.ph .stp .dim {
+  opacity: 0;
+  visibility: hidden;
+  transition: none;
+}
+
+.harness.sm .lg {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 10px;
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  color: #1f2a35;
+}
+
+.harness.sm .lg span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: opacity 0.5s ease;
+}
+.harness.sm .lg i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.harness.sm h1 {
+  font-size: 28px !important;
+  line-height: 34px !important;
+}
+
+.harness.sm h2 {
+  font-size: 23px !important;
+  line-height: 29px !important;
+}
+
+.harness.sm h3 {
+  font-size: 21px !important;
+  line-height: 27px !important;
+}
+
+.harness.sm .cp h4 {
+  font-size: 20px !important;
+  line-height: 26px !important;
+}
+
+.harness.sm .ld {
+  font-size: 16px !important;
+  line-height: 24px !important;
+}
+
+.harness.sm .ap,
+.harness.sm .cp > p {
+  font-size: 15px !important;
+  line-height: 24px !important;
+}
+
+.harness.sm .ap + .ap {
+  margin-top: 16px !important;
+}
+
+.harness.sm .eb {
+  font-size: 11px;
+  line-height: 18px;
+}
+
+.harness.sm .bar {
+  font-size: 13px !important;
+}
+
+.harness.sm .dt {
+  padding: 20px !important;
+}
+.harness.sm .dt h4 {
+  font-size: 21px !important;
+  line-height: 27px !important;
+}
+
+.harness.sm .en {
+  padding: 24px 20px !important;
+}
+.harness.sm .q1 {
+  font-size: 22px !important;
+}
+.harness.sm .q2 {
+  font-size: 17px !important;
+  line-height: 24px !important;
+}
+
+.harness.sm .ft {
+  margin-top: 48px !important;
+  font-size: 13px !important;
+}
+
+.harness.sm .nb {
+  display: none !important;
+}
+
+.harness.sm .vb button {
+  font-size: 20px !important;
+  line-height: 22px !important;
+  min-height: 76px;
+}
+
+.harness.sm .vb .na {
+  font-size: 24px !important;
+  line-height: 27px;
+}
+
+.harness.sm .vb .b1 {
+  left: 232px !important;
+  width: 136px !important;
+  top: 76px !important;
+}
+
+.harness.sm .vb .b2 {
+  left: 116px !important;
+  width: 150px !important;
+  top: 300px !important;
+}
+
+.harness.sm .vb .b3 {
+  left: 326px !important;
+  width: 166px !important;
+  top: 300px !important;
+}
+
+.harness.sm .vb .hn {
+  font-size: 22px !important;
+  line-height: 25px !important;
+}
+
+.harness.sm .dg .na {
+  font-size: 24px !important;
+  line-height: 27px !important;
+}
+
+.harness.sm .dg .fade {
+  font-size: 22px !important;
+}
+
+.harness.sm .dg .hl2 {
+  font-size: 24px !important;
+  line-height: 26px !important;
+  transform: translateY(-27px);
+}
+
+.harness.sm .dg .rl {
+  display: none;
+}
+
+.harness.sm .dg .cw {
+  font-size: 20px !important;
+  letter-spacing: -0.02em;
+}
+
+.harness.sm .dg .fb {
+  font-size: 20px !important;
+  line-height: 21px !important;
+  padding-left: 10px !important;
+}
+
+.harness.sm .dg .rs {
+  display: none !important;
+}
+.harness.sm .dg .rt {
+  font-size: 25px !important;
+  line-height: 30px !important;
+  margin-top: 9px;
+}
+
+.harness.sm .dg .s12 {
+  font-size: 21px !important;
+  line-height: 24px !important;
+}
+.harness.sm .dg .s28 {
+  font-size: 38px !important;
+  line-height: 42px !important;
+}
+
+.harness.sm .dg .sl {
+  grid-column: span 2 !important;
+}
+
+.harness.sm .dg .tg {
+  left: 2px !important;
+  width: 94px !important;
+  height: 26px !important;
+  border-radius: 13px !important;
+  font-size: 18px !important;
+  line-height: 23px !important;
+}
+
+.harness.sm .dg .xc {
+  left: 0 !important;
+  width: 98px !important;
+  top: 5px !important;
+  font-size: 19px !important;
+  line-height: 20px !important;
+}
+
+.harness.sm .dg .st0 {
+  top: 2px !important;
+  font-size: 23px !important;
+  line-height: 27px !important;
+}
+
+.harness.sm .dg .pl {
+  top: 126px !important;
+  height: 42px !important;
+  padding: 0 12px !important;
+  border-radius: 21px !important;
+  line-height: 38px !important;
+  font-size: 21px !important;
+}

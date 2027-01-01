@@ -1,0 +1,107 @@
+/* Loops every 10 seconds; stays on the finished picture with reduced motion. */
+.art g,
+.art .spark {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.art .dot {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .art .core {
+    animation: core-grows 10s infinite;
+  }
+  .art .tools {
+    animation: tools-grow 10s infinite;
+  }
+  .art .checks {
+    animation: checks-grow 10s infinite;
+  }
+  .art .spark {
+    animation: spark-lights 10s infinite;
+  }
+  .art .dot {
+    animation: dot-moves 10s infinite;
+  }
+}
+@keyframes dot-moves {
+  0% {
+    opacity: 0;
+    transform: none;
+  }
+  3% {
+    opacity: 1;
+    transform: none;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.4, 1);
+  }
+  15% {
+    opacity: 1;
+    transform: translate(var(--x), var(--y));
+  }
+  16%,
+  100% {
+    opacity: 0;
+    transform: translate(var(--x), var(--y));
+  }
+}
+@keyframes core-grows {
+  0%,
+  13% {
+    transform: scale(0.5);
+  }
+  20%,
+  94% {
+    transform: scale(1);
+    animation-timing-function: ease-in-out;
+  }
+  100% {
+    transform: scale(0.5);
+  }
+}
+@keyframes tools-grow {
+  0%,
+  33% {
+    transform: scale(0.3);
+  }
+  41%,
+  92% {
+    transform: scale(1);
+    animation-timing-function: ease-in-out;
+  }
+  98%,
+  100% {
+    transform: scale(0.3);
+  }
+}
+@keyframes checks-grow {
+  0%,
+  53% {
+    transform: scale(0.22);
+  }
+  61%,
+  90% {
+    transform: scale(1);
+    animation-timing-function: ease-in-out;
+  }
+  97%,
+  100% {
+    transform: scale(0.22);
+  }
+}
+@keyframes spark-lights {
+  0%,
+  62% {
+    transform: scale(0) rotate(-45deg);
+  }
+  68% {
+    transform: scale(1.25);
+  }
+  72%,
+  90% {
+    transform: scale(1);
+  }
+  95%,
+  100% {
+    transform: scale(0);
+  }
+}
